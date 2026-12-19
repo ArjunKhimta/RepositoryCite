@@ -12,3 +12,4 @@ data/models/
 data/hand_checks/
 data/swe_bench/
 web/dist/
+design-ref/
