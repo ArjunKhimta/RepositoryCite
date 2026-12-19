@@ -149,3 +149,24 @@ describe("homepage narrow screens", () => {
     expect(narrow).not.toContain("display: none");
   });
 });
+
+describe("homepage spotlight colours", () => {
+  function ruleBody(selector) {
+    const start = homeStyles.indexOf(`${selector} {`);
+    return homeStyles.slice(start, homeStyles.indexOf("}", start));
+  }
+
+  it("matches the reference's glow and wash values", () => {
+    expect(declaredValue("--wash-yellow")).toBe("rgba(255, 216, 74, 0.07)");
+    expect(declaredValue("--wash-yellow-strong")).toBe("rgba(255, 216, 74, 0.08)");
+    expect(declaredValue("--wash-cobalt")).toBe("rgba(43, 91, 255, 0.06)");
+    expect(declaredValue("--wash-ink")).toBe("rgba(31, 29, 24, 0.05)");
+  });
+
+  it("gives the code panel a yellow glow and wash", () => {
+    const panel = ruleBody(".home .home-code-panel");
+
+    expect(panel).toContain("--glow: var(--highlight);");
+    expect(panel).toContain("--wash: var(--wash-yellow);");
+  });
+});

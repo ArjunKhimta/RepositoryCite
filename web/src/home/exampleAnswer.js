@@ -13,16 +13,19 @@ export const EXAMPLE_ANSWER = Object.freeze({
   sentences: [
     {
       text: "Flask gets a signing serializer by checking for an application secret key and returning a URLSafeTimedSerializer.",
+      sourceNumber: 1,
       startLine: 303,
       endLine: 321,
     },
     {
       text: "It adds any fallback keys and the current secret key to the serializer.",
+      sourceNumber: 1,
       startLine: 307,
       endLine: 312,
     },
     {
       text: "The serializer uses a salt, a serializer, and signer keyword arguments including key derivation and digest method.",
+      sourceNumber: 1,
       startLine: 315,
       endLine: 320,
     },
