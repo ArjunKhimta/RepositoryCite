@@ -5,8 +5,12 @@ import { SIGN_IN_PATH } from "../src/api/account.js";
 import { REVEAL_THRESHOLD } from "../src/hooks/useReveal.js";
 import { magneticTransform } from "../src/hooks/useMagnetic.js";
 import {
+  ASK_PLACEHOLDER,
   CHIP_QUESTIONS,
   EMPTY_QUESTION_MESSAGE,
+  FINDING_REPOSITORY_MESSAGE,
+  NARROW_ASK_PLACEHOLDER,
+  NARROW_SCREEN_QUERY,
   SIGNED_OUT_ASK_NOTE,
 } from "../src/home/homeContent.js";
 import MagneticZone from "../src/home/MagneticZone.jsx";
@@ -85,6 +89,16 @@ describe("home page header", () => {
     expect(within(navigation).queryByRole("link", { name: "Sign in with GitHub" })).toBeNull();
   });
 
+  it("keeps the sign-in button's full name when narrow screens show only \"Sign in\"", async () => {
+    installFakeApi({ "GET /api/me": SIGNED_OUT });
+
+    renderApp("/");
+
+    const navigation = screen.getByRole("navigation", { name: "Main" });
+    const signIn = await within(navigation).findByRole("link", { name: "Sign in with GitHub" });
+    expect(signIn.querySelector(".home-sign-in-detail").textContent).toBe("with GitHub");
+  });
+
   it("writes the logo with its brackets", () => {
     installFakeApi({ "GET /api/me": SIGNED_OUT });
 
@@ -143,6 +157,36 @@ describe("home page hero", () => {
 
     await userEvent.click(askButton());
     expect(screen.getByRole("alert").textContent).toBe(EMPTY_QUESTION_MESSAGE);
+  });
+
+  it("moves focus to the box and links it to the message when the question is empty", async () => {
+    installFakeApi({ "GET /api/me": SIGNED_OUT });
+    renderApp("/");
+    expect(askInput().getAttribute("aria-invalid")).toBe("false");
+    expect(askInput().hasAttribute("aria-describedby")).toBe(false);
+
+    await userEvent.click(askButton());
+
+    expect(document.activeElement).toBe(askInput());
+    expect(askInput().getAttribute("aria-invalid")).toBe("true");
+    const describedBy = askInput().getAttribute("aria-describedby");
+    expect(document.getElementById(describedBy).textContent).toBe(EMPTY_QUESTION_MESSAGE);
+
+    await userEvent.type(askInput(), "W");
+    expect(askInput().getAttribute("aria-invalid")).toBe("false");
+    expect(askInput().hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("shortens the placeholder on narrow screens", () => {
+    installFakeApi({ "GET /api/me": SIGNED_OUT });
+    const { unmount } = renderApp("/");
+    expect(askInput().getAttribute("placeholder")).toBe(ASK_PLACEHOLDER);
+    unmount();
+
+    stubMediaQueries([NARROW_SCREEN_QUERY]);
+    renderApp("/");
+
+    expect(askInput().getAttribute("placeholder")).toBe(NARROW_ASK_PLACEHOLDER);
   });
 
   it("puts a suggested question in the box and clears the message", async () => {
@@ -219,6 +263,23 @@ describe("home page hero", () => {
 
     expect(await screen.findByRole("heading", { name: "Ask about pallets/flask" })).toBeTruthy();
     expect(screen.getByLabelText("Your question").value).toBe("Where are blueprints registered?");
+  });
+
+  it("says it is finding the repository and holds the Ask button meanwhile", async () => {
+    installFakeApi({
+      "GET /api/me": SIGNED_IN,
+      "GET /api/repositories": () => new Promise(() => {}),
+    });
+    const { container } = renderApp("/");
+    await screen.findByRole("link", { name: "octocat" });
+    expect(askButton().disabled).toBe(false);
+
+    await userEvent.type(askInput(), "Where are blueprints registered?");
+    await userEvent.click(askButton());
+
+    expect(screen.getByRole("status").textContent).toBe(FINDING_REPOSITORY_MESSAGE);
+    expect(askButton().disabled).toBe(true);
+    expect(container.querySelector(".home-ask").getAttribute("aria-busy")).toBe("true");
   });
 
   it("takes a signed-in person without a ready Flask to their repositories", async () => {

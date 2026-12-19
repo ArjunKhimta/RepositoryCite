@@ -406,6 +406,10 @@ body:has(.home) {
   cursor: pointer;
 }
 
+.home .home-ask-button:disabled {
+  cursor: progress;
+}
+
 .home .home-hero .home-ask-button:focus-visible {
   outline-color: var(--ink);
 }
@@ -496,6 +500,21 @@ body:has(.home) {
   .home .home-logo,
   .home .home-logo:hover {
     font-size: 17px;
+  }
+
+  .home .home-chip {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .home .home-sign-in-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 

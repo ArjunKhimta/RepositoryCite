@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { matchesMediaQuery } from "./useMediaQuery.js";
 import usePrefersReducedMotion from "./usePrefersReducedMotion.js";
 
 export const COARSE_POINTER_QUERY = "(pointer: coarse)";
@@ -6,13 +7,6 @@ export const COARSE_POINTER_QUERY = "(pointer: coarse)";
 const HORIZONTAL_PULL = 0.22;
 
 const VERTICAL_PULL = 0.3;
-
-function isCoarsePointer() {
-  if (typeof window.matchMedia !== "function") {
-    return false;
-  }
-  return window.matchMedia(COARSE_POINTER_QUERY).matches;
-}
 
 export function magneticTransform(zoneBox, pointerX, pointerY) {
   const offsetX = pointerX - (zoneBox.left + zoneBox.width / 2);
@@ -29,7 +23,7 @@ export default function useMagnetic() {
     () => ({
       onMouseMove(event) {
         const target = event.currentTarget.firstElementChild;
-        if (reducedMotion || isCoarsePointer() || target === null) {
+        if (reducedMotion || matchesMediaQuery(COARSE_POINTER_QUERY) || target === null) {
           return;
         }
         const zoneBox = event.currentTarget.getBoundingClientRect();

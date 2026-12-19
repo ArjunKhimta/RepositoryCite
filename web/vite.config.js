@@ -10,7 +10,7 @@ const SITE_HOST = "localhost";
 const SITE_PORT = 5173;
 
 const apiProxy = {
-  "/api": {
+  "/api/": {
     target: API_PROXY_TARGET,
     changeOrigin: false,
   },

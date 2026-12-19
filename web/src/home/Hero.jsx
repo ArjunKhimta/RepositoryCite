@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import useMediaQuery from "../hooks/useMediaQuery.js";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion.js";
 import { SessionStatus, useSession } from "../session/SessionProvider.jsx";
 import { askDestination, scrollToDemo } from "./askDestination.js";
-import { CHIP_QUESTIONS, EMPTY_QUESTION_MESSAGE, SIGNED_OUT_ASK_NOTE } from "./homeContent.js";
+import {
+  ASK_PLACEHOLDER,
+  CHIP_QUESTIONS,
+  EMPTY_QUESTION_MESSAGE,
+  FINDING_REPOSITORY_MESSAGE,
+  NARROW_ASK_PLACEHOLDER,
+  NARROW_SCREEN_QUERY,
+  SIGNED_OUT_ASK_NOTE,
+} from "./homeContent.js";
 import MagneticZone from "./MagneticZone.jsx";
 import RevealHeading from "./RevealHeading.jsx";
+
+const EMPTY_QUESTION_ERROR_ID = "ask-input-error";
 
 const HEADLINE_LINES = [
   "Ask a Python repository anything.",
@@ -18,6 +29,8 @@ export default function Hero() {
   const session = useSession();
   const navigate = useNavigate();
   const reducedMotion = usePrefersReducedMotion();
+  const narrowScreen = useMediaQuery(NARROW_SCREEN_QUERY);
+  const inputRef = useRef(null);
   const [question, setQuestion] = useState("");
   const [showsEmptyError, setShowsEmptyError] = useState(false);
   const [findingRepository, setFindingRepository] = useState(false);
@@ -32,6 +45,7 @@ export default function Hero() {
     const trimmed = question.trim();
     if (trimmed === "") {
       setShowsEmptyError(true);
+      inputRef.current.focus();
       return;
     }
     if (session.status !== SessionStatus.SIGNED_IN) {
@@ -58,26 +72,34 @@ export default function Hero() {
           sentence cites the file and lines it rests on, and every citation is checked before you
           see the answer.
         </p>
-        <form className="home-ask" onSubmit={handleSubmit}>
+        <form className="home-ask" onSubmit={handleSubmit} aria-busy={findingRepository}>
           <div className="home-ask-bar">
             <label htmlFor="ask-input" className="visually-hidden">
               Ask a question about the repository
             </label>
             <input
               id="ask-input"
+              ref={inputRef}
               className="home-ask-input"
               type="text"
               value={question}
               onChange={(event) => chooseQuestion(event.target.value)}
-              placeholder="Ask how something works in pallets/flask…"
+              placeholder={narrowScreen ? NARROW_ASK_PLACEHOLDER : ASK_PLACEHOLDER}
+              aria-invalid={showsEmptyError}
+              aria-describedby={showsEmptyError ? EMPTY_QUESTION_ERROR_ID : undefined}
             />
-            <button type="submit" className="home-ask-button">
+            <button type="submit" className="home-ask-button" disabled={findingRepository}>
               Ask
             </button>
           </div>
           {showsEmptyError && (
-            <p role="alert" className="home-ask-message">
+            <p role="alert" id={EMPTY_QUESTION_ERROR_ID} className="home-ask-message">
               {EMPTY_QUESTION_MESSAGE}
+            </p>
+          )}
+          {findingRepository && (
+            <p role="status" className="home-ask-message">
+              {FINDING_REPOSITORY_MESSAGE}
             </p>
           )}
           {session.status === SessionStatus.SIGNED_OUT && (

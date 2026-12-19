@@ -129,3 +129,23 @@ describe("homepage fonts", () => {
     expect(declaredValue("--home-mono")).toBe('"JetBrains Mono", monospace');
   });
 });
+
+describe("homepage narrow screens", () => {
+  function mediaBlock(query) {
+    const start = homeStyles.indexOf(`@media ${query}`);
+    const end = homeStyles.indexOf("\n}\n", start);
+    return homeStyles.slice(start, end);
+  }
+
+  it("left-aligns chip text at 900px and below", () => {
+    expect(mediaBlock("(max-width: 900px)")).toMatch(/\.home-chip \{\s*text-align: left;/);
+  });
+
+  it("hides \"with GitHub\" visually, not from screen readers, at 480px and below", () => {
+    const narrow = mediaBlock("(max-width: 480px)");
+
+    expect(narrow).toContain(".home-sign-in-detail");
+    expect(narrow).toContain("clip: rect(0 0 0 0);");
+    expect(narrow).not.toContain("display: none");
+  });
+});

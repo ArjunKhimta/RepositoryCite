@@ -23,7 +23,9 @@ export default function HomeHeader() {
         {session.status === SessionStatus.SIGNED_OUT && (
           <MagneticZone className="home-nav-action">
             <a className="magnetic-target home-sign-in" href={SIGN_IN_PATH}>
-              Sign in with GitHub
+              <span>
+                Sign in <span className="home-sign-in-detail">with GitHub</span>
+              </span>
               <ArrowRightIcon size={16} />
             </a>
           </MagneticZone>
