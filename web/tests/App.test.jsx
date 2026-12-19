@@ -11,16 +11,29 @@ describe("App", () => {
     renderApp("/");
 
     expect(
-      screen.getByRole("heading", { name: "Ask questions about a Python repository" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Ask a Python repository anything. Every answer shows its lines.",
+      }),
     ).toBeTruthy();
   });
 
-  it("links the site name to the home page", () => {
+  it("links the site name to the home page from other pages", () => {
+    installFakeApi({ "GET /api/me": SIGNED_OUT });
+
+    renderApp("/privacy");
+
+    expect(screen.getByRole("link", { name: "RepositoryCite" }).getAttribute("href")).toBe("/");
+  });
+
+  it("links the home page's logo to the top of the page", () => {
     installFakeApi({ "GET /api/me": SIGNED_OUT });
 
     renderApp("/");
 
-    expect(screen.getByRole("link", { name: "RepositoryCite" }).getAttribute("href")).toBe("/");
+    expect(
+      screen.getByRole("link", { name: "RepositoryCite home" }).getAttribute("href"),
+    ).toBe("#top");
   });
 
   it("shows a not found page for an unknown path", () => {

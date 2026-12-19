@@ -5,9 +5,6 @@ import AnswerPipeline from "../src/home/AnswerPipeline.jsx";
 import AnswerReplay from "../src/home/AnswerReplay.jsx";
 import { EXAMPLE_ANSWER } from "../src/home/exampleAnswer.js";
 import MeasuredResults from "../src/home/MeasuredResults.jsx";
-import { SIGNED_OUT } from "./support/accounts.js";
-import { installFakeApi } from "./support/fakeApi.js";
-import { renderApp } from "./support/renderApp.jsx";
 
 function citedLineNumbers(container) {
   return [...container.querySelectorAll(".code-line.is-cited .line-number")].map(
@@ -114,19 +111,5 @@ describe("measured results", () => {
     render(<MeasuredResults />);
 
     expect(screen.getByText(/have not yet been checked by a person/)).toBeTruthy();
-  });
-});
-
-describe("home page", () => {
-  it("shows the replay, the stages, and the results to a signed-out visitor", async () => {
-    installFakeApi({ "GET /api/me": SIGNED_OUT });
-
-    renderApp("/");
-
-    expect(await screen.findAllByRole("link", { name: "Sign in with GitHub" })).toHaveLength(2);
-    expect(screen.getByRole("region", { name: "A saved answer, replayed" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "How an answer is made" })).toBeTruthy();
-    expect(screen.getByText(/uses retrieval-augmented generation \(RAG\)/)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Measured, not claimed" })).toBeTruthy();
   });
 });

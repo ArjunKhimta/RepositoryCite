@@ -7,9 +7,9 @@ import { Timing, cancelTiming, startTiming } from "../timing.js";
 
 export const MAX_QUESTION_CHARACTERS = 1000;
 
-export default function AskForm({ onAsk }) {
+export default function AskForm({ onAsk, initialQuestion = "" }) {
   const { markSignedOut } = useSession();
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState(initialQuestion);
   const [excludeTests, setExcludeTests] = useState(false);
   const [asking, setAsking] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);

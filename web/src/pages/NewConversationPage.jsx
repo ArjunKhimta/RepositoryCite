@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { askQuestion, startConversation } from "../api/conversations.js";
 import AskForm from "../components/AskForm.jsx";
 import ReadyRepository from "../components/ReadyRepository.jsx";
@@ -17,8 +17,14 @@ export default function NewConversationPage() {
   );
 }
 
+function questionFromHomePage(state) {
+  const question = state?.question;
+  return typeof question === "string" ? question : "";
+}
+
 function NewConversation({ link }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const startedConversationId = useRef(null);
 
   async function handleAsk(question, excludeTests) {
@@ -37,7 +43,7 @@ function NewConversation({ link }) {
         Version {link.version}. Answers cite the files and lines they come from.{" "}
         <Link to={`/repositories/${link.id}/search`}>Search the code instead</Link>
       </p>
-      <AskForm onAsk={handleAsk} />
+      <AskForm onAsk={handleAsk} initialQuestion={questionFromHomePage(location.state)} />
     </section>
   );
 }

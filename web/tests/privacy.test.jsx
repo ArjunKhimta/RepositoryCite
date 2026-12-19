@@ -115,16 +115,14 @@ describe("links to the privacy page", () => {
     );
   });
 
-  it("are beside the sign-in button on the home page", async () => {
+  it("are linked from the home page's footer", async () => {
     installFakeApi({ "GET /api/me": SIGNED_OUT });
 
     renderApp("/");
 
-    expect(
-      (await screen.findByRole("link", { name: "what is stored and who receives it" })).getAttribute(
-        "href",
-      ),
-    ).toBe("/privacy");
+    expect((await screen.findByRole("link", { name: "Privacy" })).getAttribute("href")).toBe(
+      "/privacy",
+    );
   });
 
   it("come with a Gemini reminder on the question form", async () => {

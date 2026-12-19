@@ -28,7 +28,6 @@ describe("signing in", () => {
     expect(accountLink.getAttribute("href")).toBe("/account");
     expect(accountLink.querySelector("img").getAttribute("src")).toBe(OCTOCAT.avatar_url);
     expect(screen.queryByRole("link", { name: "Sign in with GitHub" })).toBeNull();
-    expect(screen.getByText(/Signed in as The Octocat/)).toBeTruthy();
   });
 
   it("uses the login when the person has no name", async () => {
@@ -36,7 +35,7 @@ describe("signing in", () => {
 
     renderApp("/");
 
-    expect(await screen.findByText(/Signed in as octocat/)).toBeTruthy();
+    expect(await screen.findByRole("link", { name: "octocat" })).toBeTruthy();
   });
 
   it("shows neither sign-in nor an account while the session is loading", () => {

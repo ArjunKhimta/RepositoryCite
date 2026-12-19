@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
 import AccountPage from "./pages/AccountPage.jsx";
@@ -12,13 +12,20 @@ import PrivacyPage from "./pages/PrivacyPage.jsx";
 import RepositoriesPage from "./pages/RepositoriesPage.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 
+export const HOME_PATH = "/";
+
 export default function App() {
+  const location = useLocation();
+
+  if (location.pathname === HOME_PATH) {
+    return <HomePage />;
+  }
+
   return (
     <div className="layout">
       <SiteHeader />
       <main className="site-main">
         <Routes>
-          <Route path="/" element={<HomePage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/repositories" element={<RepositoriesPage />} />
           <Route path="/repositories/:linkId/ask" element={<NewConversationPage />} />

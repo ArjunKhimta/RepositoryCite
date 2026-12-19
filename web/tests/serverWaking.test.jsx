@@ -83,7 +83,7 @@ describe("a server waking from sleep", () => {
 
     await waitOneRetry();
 
-    expect(await screen.findByText(/Signed in as The Octocat/)).toBeTruthy();
+    expect(await screen.findByRole("link", { name: "octocat" })).toBeTruthy();
   });
 
   it("treats a gateway error as still waking, even when it is JSON", async () => {
