@@ -1,0 +1,131 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import process from "node:process";
+import { describe, expect, it } from "vitest";
+
+function readWebFile(relativePath) {
+  return readFileSync(join(process.cwd(), relativePath), "utf8");
+}
+
+const homeStyles = readWebFile("src/home/home.css");
+const fontImports = readWebFile("src/home/fonts.js");
+const packageFile = JSON.parse(readWebFile("package.json"));
+
+const DESIGN_TOKENS = {
+  "--paper": "#f7f5f0",
+  "--card": "#fffdf8",
+  "--ink": "#1f1d18",
+  "--cobalt": "#2b5bff",
+  "--cobalt-hover": "#1a3fd1",
+  "--highlight": "#ffd84a",
+  "--highlight-soft": "#fff1bd",
+  "--highlight-edge": "#e8c84a",
+  "--highlight-ink": "#3d2f00",
+  "--green-bg": "#dff3e8",
+  "--green-ink": "#0d5c39",
+  "--blue-bg": "#e8eeff",
+  "--blue-ink": "#1a3aa8",
+  "--line": "#dcd8cf",
+  "--line-soft": "#e6e2d9",
+  "--divider": "#e3dfd6",
+  "--field": "#f1eee6",
+  "--pill": "#ebe7de",
+  "--text-2": "#4f4a42",
+  "--text-mono": "#5f5a51",
+  "--text-inactive": "#6b665d",
+  "--text-caption": "#3f3b34",
+  "--dot": "#bdb6a8",
+  "--code-text": "#eeeae0",
+  "--code-meta": "#c2bcae",
+  "--code-line-no": "#8f897c",
+  "--code-line-no-hl": "#5c4a00",
+  "--code-border": "#36332c",
+  "--dark-text": "#f4f1ea",
+  "--dark-text-2": "#e4dfd3",
+  "--dark-text-3": "#d9d3c6",
+  "--dark-muted": "#cfc9bd",
+  "--dark-border": "#3a372f",
+  "--header-bg": "rgba(247, 245, 240, 0.78)",
+  "--header-border": "rgba(31, 29, 24, 0.1)",
+};
+
+function tokenBlock() {
+  const start = homeStyles.indexOf(":root:has(.home)");
+  const end = homeStyles.indexOf("}", start);
+  return homeStyles.slice(start, end);
+}
+
+function stylesOutsideTokenBlock() {
+  const block = tokenBlock();
+  return homeStyles.replace(block, "");
+}
+
+function declaredValue(name) {
+  const match = tokenBlock().match(new RegExp(`\\s${name}:\\s*([^;]+);`));
+  return match === null ? null : match[1].trim();
+}
+
+describe("homepage design tokens", () => {
+  it.each(Object.entries(DESIGN_TOKENS))("declares %s as %s", (name, value) => {
+    expect(declaredValue(name)).toBe(value);
+  });
+
+  it("keeps every colour value in the token block", () => {
+    const outside = stylesOutsideTokenBlock();
+
+    expect(outside).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(outside).not.toMatch(/rgba?\(/);
+  });
+
+  it("applies the tokens only while the homepage is shown", () => {
+    const selectors = homeStyles.match(/^[^\s@}][^{]*\{/gm).map((rule) => rule.trim());
+
+    for (const selector of selectors) {
+      expect(selector).toMatch(/\.home|^(from|to)\b/);
+    }
+  });
+});
+
+describe("homepage reduced motion", () => {
+  it("turns off every animation and transition inside the homepage only", () => {
+    const reducedMotion = homeStyles.slice(homeStyles.indexOf("@media (prefers-reduced-motion: reduce)"));
+
+    expect(reducedMotion).toContain(".home *,");
+    expect(reducedMotion).toContain(".home *::before,");
+    expect(reducedMotion).toContain(".home *::after");
+    expect(reducedMotion).toContain("animation: none !important;");
+    expect(reducedMotion).toContain("transition: none !important;");
+  });
+});
+
+describe("homepage fonts", () => {
+  it("loads only the weights the design uses", () => {
+    const imported = [...fontImports.matchAll(/import "([^"]+)";/g)].map((match) => match[1]);
+
+    expect(imported).toEqual([
+      "@fontsource/instrument-serif/latin-400.css",
+      "@fontsource/instrument-serif/latin-400-italic.css",
+      "@fontsource/inter/latin-400.css",
+      "@fontsource/inter/latin-500.css",
+      "@fontsource/inter/latin-600.css",
+      "@fontsource/jetbrains-mono/latin-400.css",
+      "@fontsource/jetbrains-mono/latin-500.css",
+    ]);
+  });
+
+  it("pins each font package to an exact version", () => {
+    for (const name of [
+      "@fontsource/instrument-serif",
+      "@fontsource/inter",
+      "@fontsource/jetbrains-mono",
+    ]) {
+      expect(packageFile.dependencies[name]).toMatch(/^\d+\.\d+\.\d+$/);
+    }
+  });
+
+  it("names the self-hosted families first in each font stack", () => {
+    expect(declaredValue("--home-serif")).toBe('"Instrument Serif", Georgia, serif');
+    expect(declaredValue("--home-sans")).toBe("Inter, system-ui, sans-serif");
+    expect(declaredValue("--home-mono")).toBe('"JetBrains Mono", monospace');
+  });
+});

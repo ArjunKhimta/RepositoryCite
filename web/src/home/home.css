@@ -1,0 +1,209 @@
+:root:has(.home),
+.home {
+  --paper: #f7f5f0;
+  --card: #fffdf8;
+  --ink: #1f1d18;
+  --cobalt: #2b5bff;
+  --cobalt-hover: #1a3fd1;
+  --highlight: #ffd84a;
+  --highlight-soft: #fff1bd;
+  --highlight-edge: #e8c84a;
+  --highlight-ink: #3d2f00;
+  --highlight-swatch-ring: #c9a82a;
+  --green-bg: #dff3e8;
+  --green-ink: #0d5c39;
+  --green-bar: #17915a;
+  --blue-bg: #e8eeff;
+  --blue-ink: #1a3aa8;
+  --line: #dcd8cf;
+  --line-soft: #e6e2d9;
+  --divider: #e3dfd6;
+  --field: #f1eee6;
+  --pill: #ebe7de;
+  --white: #ffffff;
+  --text-2: #4f4a42;
+  --text-mono: #5f5a51;
+  --text-inactive: #6b665d;
+  --text-caption: #3f3b34;
+  --dot: #bdb6a8;
+  --code-text: #eeeae0;
+  --code-meta: #c2bcae;
+  --code-line-no: #8f897c;
+  --code-line-no-hl: #5c4a00;
+  --code-border: #36332c;
+  --dark-text: #f4f1ea;
+  --dark-text-2: #e4dfd3;
+  --dark-text-3: #d9d3c6;
+  --dark-muted: #cfc9bd;
+  --dark-border: #3a372f;
+  --header-bg: rgba(247, 245, 240, 0.78);
+  --header-border: rgba(31, 29, 24, 0.1);
+  --chip-border: rgba(255, 255, 255, 0.6);
+  --ask-shadow: 0 24px 50px -24px rgba(10, 20, 80, 0.55);
+  --demo-shadow: 0 40px 80px -40px rgba(20, 25, 70, 0.45);
+  --wash-yellow: rgba(255, 216, 74, 0.07);
+  --wash-yellow-strong: rgba(255, 216, 74, 0.08);
+  --wash-cobalt: rgba(43, 91, 255, 0.06);
+  --wash-ink: rgba(31, 29, 24, 0.05);
+
+  --home-serif: "Instrument Serif", Georgia, serif;
+  --home-sans: Inter, system-ui, sans-serif;
+  --home-mono: "JetBrains Mono", monospace;
+
+  --content-width: 1180px;
+  --side-padding: 24px;
+
+  --radius-card: 18px;
+  --radius-dark-card: 16px;
+  --radius-ask: 14px;
+  --radius-field: 12px;
+  --radius-button: 10px;
+  --radius-chip: 999px;
+  --radius-metric: 8px;
+  --radius-tag: 6px;
+  --radius-citation: 5px;
+  --radius-logo: 3px;
+
+  --ease-rise: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+body:has(.home) {
+  background: var(--paper);
+}
+
+.home {
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--home-sans);
+  line-height: normal;
+}
+
+.home a {
+  color: var(--cobalt);
+}
+
+.home a:hover {
+  color: var(--cobalt-hover);
+}
+
+.home :focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.home .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home .reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+.home .reveal-line {
+  display: inline-block;
+}
+
+.home .reveal-line.is-revealed {
+  animation: home-rise 0.95s var(--ease-rise) both;
+}
+
+.home .reveal-line.is-second.is-revealed {
+  animation-delay: 0.14s;
+}
+
+.home .spotlight {
+  position: relative;
+}
+
+.home .spotlight::before,
+.home .spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.home .spotlight::before {
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, -999px) var(--my, -999px),
+    var(--glow, var(--highlight)),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.home .spotlight::after {
+  background: radial-gradient(
+    420px circle at var(--mx, -999px) var(--my, -999px),
+    var(--wash, var(--wash-yellow)),
+    transparent 65%
+  );
+}
+
+.home .magnetic-zone {
+  display: inline-block;
+  padding: 14px;
+  margin: -14px;
+}
+
+.home .magnetic-target {
+  display: inline-flex;
+  transition: transform 0.35s var(--ease-out);
+}
+
+@keyframes home-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes home-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes home-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes home-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes home-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

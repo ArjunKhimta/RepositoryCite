@@ -5,6 +5,8 @@ import ServerWaking from "../components/ServerWaking.jsx";
 import SignInButton from "../components/SignInButton.jsx";
 import SignInNotice from "../components/SignInNotice.jsx";
 import AnswerPipeline from "../home/AnswerPipeline.jsx";
+import "../home/fonts.js";
+import "../home/home.css";
 import AnswerReplay from "../home/AnswerReplay.jsx";
 import MeasuredResults from "../home/MeasuredResults.jsx";
 import { SessionStatus, useSession } from "../session/SessionProvider.jsx";
