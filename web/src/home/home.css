@@ -1,3 +1,33 @@
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia");
+  font-weight: 400;
+  size-adjust: 76.13%;
+  ascent-override: 130.04%;
+  descent-override: 40.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 106.79%;
+  ascent-override: 90.72%;
+  descent-override: 22.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 99.77%;
+  ascent-override: 97.09%;
+  descent-override: 24.18%;
+  line-gap-override: 0%;
+}
+
 :root:has(.home),
 .home {
   --paper: #f7f5f0;
@@ -46,8 +76,8 @@
   --wash-cobalt: rgba(43, 91, 255, 0.06);
   --wash-ink: rgba(31, 29, 24, 0.05);
 
-  --home-serif: "Instrument Serif", Georgia, serif;
-  --home-sans: Inter, system-ui, sans-serif;
+  --home-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --home-sans: Inter, "Inter Fallback", system-ui, sans-serif;
   --home-mono: "JetBrains Mono", monospace;
 
   --content-width: 1180px;

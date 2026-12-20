@@ -124,8 +124,10 @@ describe("homepage fonts", () => {
   });
 
   it("names the self-hosted families first in each font stack", () => {
-    expect(declaredValue("--home-serif")).toBe('"Instrument Serif", Georgia, serif');
-    expect(declaredValue("--home-sans")).toBe("Inter, system-ui, sans-serif");
+    expect(declaredValue("--home-serif")).toBe(
+      '"Instrument Serif", "Instrument Serif Fallback", Georgia, serif',
+    );
+    expect(declaredValue("--home-sans")).toBe('Inter, "Inter Fallback", system-ui, sans-serif');
     expect(declaredValue("--home-mono")).toBe('"JetBrains Mono", monospace');
   });
 });
@@ -280,3 +282,59 @@ describe("homepage keyboard and touch", () => {
     expect(narrow).not.toContain("display: none");
   });
 });
+
+describe("homepage fallback fonts", () => {
+  function fontFaces() {
+    return [...homeStyles.matchAll(/@font-face \{([^}]*)\}/g)].map((match) =>
+      Object.fromEntries(
+        match[1]
+          .split(";")
+          .map((declaration) => declaration.trim())
+          .filter(Boolean)
+          .map((declaration) => {
+            const colon = declaration.indexOf(":");
+            return [declaration.slice(0, colon).trim(), declaration.slice(colon + 1).trim()];
+          }),
+      ),
+    );
+  }
+
+  it("sizes local Georgia and Arial to the design fonts, so the swap moves nothing", () => {
+    expect(fontFaces()).toEqual([
+      {
+        "font-family": '"Instrument Serif Fallback"',
+        src: 'local("Georgia")',
+        "font-weight": "400",
+        "size-adjust": "76.13%",
+        "ascent-override": "130.04%",
+        "descent-override": "40.72%",
+        "line-gap-override": "0%",
+      },
+      {
+        "font-family": '"Inter Fallback"',
+        src: 'local("Arial"), local("ArialMT")',
+        "font-weight": "400",
+        "size-adjust": "106.79%",
+        "ascent-override": "90.72%",
+        "descent-override": "22.59%",
+        "line-gap-override": "0%",
+      },
+      {
+        "font-family": '"Inter Fallback"',
+        src: 'local("Arial Bold"), local("Arial-BoldMT")',
+        "font-weight": "600",
+        "size-adjust": "99.77%",
+        "ascent-override": "97.09%",
+        "descent-override": "24.18%",
+        "line-gap-override": "0%",
+      },
+    ]);
+  });
+
+  it("downloads nothing for the fallbacks", () => {
+    for (const face of fontFaces()) {
+      expect(face.src).not.toContain("url(");
+    }
+  });
+});
+
