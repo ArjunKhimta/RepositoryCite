@@ -170,3 +170,24 @@ describe("homepage spotlight colours", () => {
     expect(panel).toContain("--wash: var(--wash-yellow);");
   });
 });
+
+describe("homepage narrow-screen rules", () => {
+  function ruleBody(selector) {
+    const start = homeStyles.indexOf(`${selector} {`);
+    return homeStyles.slice(start, homeStyles.indexOf("}", start));
+  }
+
+  it("lets the code caption and chunk names wrap anywhere", () => {
+    expect(ruleBody(".home .home-code-caption")).toContain("overflow-wrap: anywhere;");
+    expect(ruleBody(".home .home-chunk-card")).toContain("overflow-wrap: anywhere;");
+  });
+
+  it("moves the dot captions below a 4:3 plot when the illustration is narrow", () => {
+    expect(ruleBody(".home .home-viz")).toContain("container-type: inline-size;");
+    const narrow = homeStyles.slice(homeStyles.indexOf("@container (max-width: 520px)"));
+    expect(narrow).toMatch(/\.home \.home-field-plotted \{[^}]*aspect-ratio: auto;/);
+    expect(narrow).toMatch(/\.home-field-plotted \.home-field-plot \{[^}]*position: relative;[^}]*aspect-ratio: 4 \/ 3;/);
+    expect(narrow).toMatch(/\.home-field-plotted \.home-field-caption \{[^}]*position: static;/);
+  });
+});
+

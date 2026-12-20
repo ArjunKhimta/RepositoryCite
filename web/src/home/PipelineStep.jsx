@@ -1,5 +1,5 @@
 import useReveal from "../hooks/useReveal.js";
-import PipelineIllustrationContent from "./PipelineIllustrations.jsx";
+import PipelineIllustrationContent, { isPlotted } from "./PipelineIllustrations.jsx";
 import { formatDuration, stageTiming } from "./pipeline.js";
 
 function MetricChip({ stageName }) {
@@ -15,6 +15,7 @@ export default function PipelineStep({ step, index, active, stepRef }) {
   const { ref: illustrationRef, revealed } = useReveal();
   const rowClass = active ? "home-step is-active" : "home-step";
   const illustrationClass = revealed ? "home-viz is-revealed" : "home-viz";
+  const fieldClass = isPlotted(step.illustration) ? "home-field home-field-plotted" : "home-field";
 
   return (
     <div className={rowClass} ref={stepRef} data-step={index}>
@@ -26,7 +27,7 @@ export default function PipelineStep({ step, index, active, stepRef }) {
           {step.metricStage !== null && <MetricChip stageName={step.metricStage} />}
         </div>
         <div className={illustrationClass} ref={illustrationRef}>
-          <div className="home-field">
+          <div className={fieldClass}>
             <PipelineIllustrationContent kind={step.illustration} />
           </div>
         </div>

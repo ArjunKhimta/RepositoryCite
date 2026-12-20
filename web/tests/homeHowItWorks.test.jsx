@@ -299,3 +299,27 @@ describe("latency card", () => {
     expect(card.classList.contains("is-revealed")).toBe(true);
   });
 });
+
+describe("pipeline illustrations on narrow screens", () => {
+  it("plots the dots of steps 03 and 04 in their own area, apart from the caption", () => {
+    const { container } = render(<HowItWorks />);
+
+    const fields = [...container.querySelectorAll(".home-field")];
+    expect(fields.map((field) => field.classList.contains("home-field-plotted"))).toEqual([
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+    ]);
+    for (const field of fields.slice(2, 4)) {
+      const plot = field.querySelector(".home-field-plot");
+      expect(plot.querySelectorAll(".home-dot")).toHaveLength(22);
+      expect(plot.contains(field.querySelector(".home-field-caption"))).toBe(false);
+    }
+    expect(fields[3].querySelectorAll(".home-field-plot .home-link-line")).toHaveLength(5);
+    expect(fields[3].querySelector(".home-field-plot .home-question-dot")).toBeTruthy();
+  });
+});
+

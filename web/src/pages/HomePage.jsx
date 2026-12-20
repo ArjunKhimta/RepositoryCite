@@ -6,6 +6,7 @@ import HomeFooter from "../home/HomeFooter.jsx";
 import HomeHeader from "../home/HomeHeader.jsx";
 import HomeNotices from "../home/HomeNotices.jsx";
 import HowItWorks from "../home/HowItWorks.jsx";
+import MeasuredResults from "../home/MeasuredResults.jsx";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <Hero />
         <CitationDemo />
         <HowItWorks />
+        <MeasuredResults />
       </main>
       <HomeFooter />
     </div>

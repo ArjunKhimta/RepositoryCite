@@ -52,13 +52,15 @@ function ChunkIllustration() {
 function EmbedIllustration() {
   return (
     <>
-      {CHUNK_POINTS.map((point, index) => (
-        <span
-          key={index}
-          className="home-dot"
-          style={{ ...pointPosition(point), animationDelay: `${index * POP_STAGGER_MILLISECONDS}ms` }}
-        />
-      ))}
+      <div className="home-field-plot">
+        {CHUNK_POINTS.map((point, index) => (
+          <span
+            key={index}
+            className="home-dot"
+            style={{ ...pointPosition(point), animationDelay: `${index * POP_STAGGER_MILLISECONDS}ms` }}
+          />
+        ))}
+      </div>
       <span className="home-field-caption">
         Every chunk is a point. Points close together hold similar code.
       </span>
@@ -71,25 +73,27 @@ function SearchIllustration() {
 
   return (
     <>
-      {linksToNearest().map((link) => (
-        <span
-          key={link.index}
-          className="home-link-line"
-          style={{
-            ...pointPosition(QUESTION_POINT),
-            width: `${link.lengthPercent}%`,
-            transform: `rotate(${link.angleDegrees}deg)`,
-          }}
-        />
-      ))}
-      {CHUNK_POINTS.map((point, index) => (
-        <span
-          key={index}
-          className={nearest.has(index) ? "home-dot is-near" : "home-dot"}
-          style={pointPosition(point)}
-        />
-      ))}
-      <span className="home-question-dot" style={pointPosition(QUESTION_POINT)} />
+      <div className="home-field-plot">
+        {linksToNearest().map((link) => (
+          <span
+            key={link.index}
+            className="home-link-line"
+            style={{
+              ...pointPosition(QUESTION_POINT),
+              width: `${link.lengthPercent}%`,
+              transform: `rotate(${link.angleDegrees}deg)`,
+            }}
+          />
+        ))}
+        {CHUNK_POINTS.map((point, index) => (
+          <span
+            key={index}
+            className={nearest.has(index) ? "home-dot is-near" : "home-dot"}
+            style={pointPosition(point)}
+          />
+        ))}
+        <span className="home-question-dot" style={pointPosition(QUESTION_POINT)} />
+      </div>
       <span className="home-field-caption">
         Your question (yellow) and the five chunks nearest to it
       </span>
@@ -133,6 +137,12 @@ const ILLUSTRATIONS = Object.freeze({
   [PipelineIllustration.ANSWER]: AnswerIllustration,
   [PipelineIllustration.CHECK]: CheckIllustration,
 });
+
+const PLOTTED_ILLUSTRATIONS = new Set([PipelineIllustration.EMBED, PipelineIllustration.SEARCH]);
+
+export function isPlotted(kind) {
+  return PLOTTED_ILLUSTRATIONS.has(kind);
+}
 
 export default function PipelineIllustrationContent({ kind }) {
   const Illustration = ILLUSTRATIONS[kind];
