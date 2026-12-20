@@ -85,10 +85,10 @@ export default function MeasuredResults() {
   const gridClass = revealed ? "home-results-grid is-revealed" : "home-results-grid";
 
   return (
-    <section id="results" className="home-section home-results">
+    <section id="results" aria-labelledby="results-title" className="home-section home-results">
       <div className="home-container">
         <p className="home-eyebrow">Results</p>
-        <RevealHeading className="home-section-title" lines={HEADING_LINES} />
+        <RevealHeading id="results-title" className="home-section-title" lines={HEADING_LINES} />
         <p className="home-section-intro home-results-intro">
           One run on 50 hand-checked questions about Flask 3.1.3, using the vector search setup the site
           runs.

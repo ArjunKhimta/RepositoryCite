@@ -61,12 +61,12 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="home-hero">
+    <section id="top" aria-labelledby="hero-title" className="home-hero">
       <div className="home-container">
         <p className="home-hero-eyebrow">
           Retrieval-augmented generation · Python repositories · open-source code only
         </p>
-        <RevealHeading as="h1" className="home-hero-title" lines={HEADLINE_LINES} />
+        <RevealHeading as="h1" id="hero-title" className="home-hero-title" lines={HEADLINE_LINES} />
         <p className="home-hero-lead">
           RepositoryCite indexes a public Python repository and answers in plain English. Each
           sentence cites the file and lines it rests on, and every citation is checked before you

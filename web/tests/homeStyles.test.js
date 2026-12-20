@@ -191,3 +191,92 @@ describe("homepage narrow-screen rules", () => {
   });
 });
 
+
+describe("homepage contrast", () => {
+  const tokenValues = Object.fromEntries(
+    [...homeStyles.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6});/gi)].map((match) => [match[1], match[2]]),
+  );
+
+  function relativeLuminance(hex) {
+    const channels = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255);
+    const linear = channels.map((value) =>
+      value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4,
+    );
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  }
+
+  function contrastRatio(foreground, background) {
+    const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
+    const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  const TEXT_PAIRS = [
+    ["--text-2", "--paper", "header links and section intros"],
+    ["--ink", "--highlight", "logo brackets, cited lines, and the yellow tile"],
+    ["--white", "--cobalt", "hero text, chips, and the sign-in buttons"],
+    ["--cobalt", "--card", "notice buttons and demo links"],
+    ["--cobalt", "--paper", "footer link"],
+    ["--cobalt-hover", "--paper", "hovered links"],
+    ["--text-inactive", "--white", "ask placeholder"],
+    ["--ink", "--white", "ask input"],
+    ["--white", "--ink", "ask button"],
+    ["--text-mono", "--card", "demo strips and the latency label"],
+    ["--ink", "--highlight-soft", "the active sentence and cited chunk"],
+    ["--highlight-ink", "--highlight", "citation chips and the yellow tile caption"],
+    ["--green-ink", "--green-bg", "verified badge and green tag"],
+    ["--green-ink", "--white", "citation checks"],
+    ["--blue-ink", "--blue-bg", "metric chips and blue tag"],
+    ["--code-text", "--ink", "code"],
+    ["--code-meta", "--ink", "code caption"],
+    ["--code-line-no", "--ink", "line numbers"],
+    ["--code-line-no-hl", "--highlight", "cited line numbers"],
+    ["--text-mono", "--paper", "eyebrows, the results note, and the footer"],
+    ["--text-2", "--pill", "step numbers"],
+    ["--text-inactive", "--paper", "inactive step text"],
+    ["--text-2", "--field", "chunk file name"],
+    ["--text-caption", "--field", "illustration captions"],
+    ["--text-caption", "--card", "tile captions and the latency legend"],
+    ["--dark-text", "--ink", "dark tile and get-started text"],
+    ["--dark-text-2", "--ink", "dark tile captions"],
+    ["--dark-text-3", "--ink", "dark tile legend"],
+    ["--dark-muted", "--ink", "get-started notes"],
+    ["--highlight", "--ink", "get-started step numbers"],
+  ];
+
+  it.each(TEXT_PAIRS)("%s on %s (%s) reaches 4.5:1", (foreground, background) => {
+    expect(tokenValues[foreground]).toBeDefined();
+    expect(tokenValues[background]).toBeDefined();
+    expect(contrastRatio(tokenValues[foreground], tokenValues[background])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("colours the ask placeholder rather than leaving the browser's grey", () => {
+    expect(homeStyles).toMatch(
+      /\.home \.home-ask-input::placeholder \{\s*color: var\(--text-inactive\);\s*opacity: 1;/,
+    );
+  });
+});
+
+describe("homepage keyboard and touch", () => {
+  it("gives the short standalone links a 44px tap area without moving anything", () => {
+    expect(homeStyles).toMatch(/\.home \.home-tap-target \{\s*position: relative;\s*\}/);
+    expect(homeStyles).toMatch(
+      /\.home \.home-tap-target::after \{[^}]*position: absolute;[^}]*height: 44px;[^}]*\}/,
+    );
+  });
+
+  it("keeps a focused element clear of the sticky header when the page scrolls to it", () => {
+    expect(homeStyles).toMatch(
+      /\.home a,\s*\.home button,\s*\.home input,\s*\.home \[tabindex\] \{\s*scroll-margin-top: 140px;/,
+    );
+  });
+
+  it("shows only the avatar for a signed-in visitor at 480px and below, keeping the login for screen readers", () => {
+    const start = homeStyles.indexOf("@media (max-width: 480px)");
+    const narrow = homeStyles.slice(start, homeStyles.indexOf("\n}\n", start));
+
+    expect(narrow).toMatch(/\.home-account-login \{[^}]*clip: rect\(0 0 0 0\);/);
+    expect(narrow).toMatch(/\.home-nav-account \{\s*flex-wrap: wrap;/);
+    expect(narrow).not.toContain("display: none");
+  });
+});

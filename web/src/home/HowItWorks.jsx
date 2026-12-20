@@ -10,10 +10,10 @@ export default function HowItWorks() {
   const { activeIndex, stepRef } = useActiveStep();
 
   return (
-    <section id="how" className="home-section home-how">
+    <section id="how" aria-labelledby="how-title" className="home-section home-how">
       <div className="home-container">
         <p className="home-eyebrow">How an answer is made</p>
-        <RevealHeading className="home-section-title" lines={HEADING_LINES} />
+        <RevealHeading id="how-title" className="home-section-title" lines={HEADING_LINES} />
         <p className="home-section-intro">{RAG_INTRO}</p>
         <div className="home-steps">
           {PIPELINE_STEPS.map((step, index) => (

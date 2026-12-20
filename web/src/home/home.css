@@ -95,6 +95,28 @@ body:has(.home) {
   outline-offset: 2px;
 }
 
+.home a,
+.home button,
+.home input,
+.home [tabindex] {
+  scroll-margin-top: 140px;
+  scroll-margin-bottom: 24px;
+}
+
+.home .home-tap-target {
+  position: relative;
+}
+
+.home .home-tap-target::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
 .home .visually-hidden {
   position: absolute;
   width: 1px;
@@ -393,6 +415,11 @@ body:has(.home) {
   color: var(--ink);
   padding: 12px 14px;
   background: transparent;
+}
+
+.home .home-ask-input::placeholder {
+  color: var(--text-inactive);
+  opacity: 1;
 }
 
 .home .home-ask-button {
@@ -1417,6 +1444,20 @@ body:has(.home) {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+
+  .home .home-account-login {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .home .home-nav-account {
+    flex-wrap: wrap;
+    row-gap: 0;
   }
 }
 

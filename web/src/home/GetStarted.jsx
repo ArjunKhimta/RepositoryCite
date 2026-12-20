@@ -41,9 +41,9 @@ export default function GetStarted() {
   const signedOut = session.status === SessionStatus.SIGNED_OUT;
 
   return (
-    <section id="start" className="home-section home-start">
+    <section id="start" aria-labelledby="start-title" className="home-section home-start">
       <div className="home-container">
-        <RevealHeading className="home-section-title" lines={HEADING_LINES} />
+        <RevealHeading id="start-title" className="home-section-title" lines={HEADING_LINES} />
         <ol className="home-start-steps">
           {START_STEPS.map((step) => (
             <li key={step.number} className="home-start-step">

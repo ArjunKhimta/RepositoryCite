@@ -12,11 +12,11 @@ function lineClassName(index, revealed) {
   return classes.join(" ");
 }
 
-export default function RevealHeading({ as: Heading = "h2", className, lines }) {
+export default function RevealHeading({ as: Heading = "h2", id, className, lines }) {
   const { ref, revealed } = useReveal();
 
   return (
-    <Heading ref={ref} className={className}>
+    <Heading ref={ref} id={id} className={className}>
       {lines.map((line, index) => (
         <Fragment key={index}>
           {index > 0 && " "}

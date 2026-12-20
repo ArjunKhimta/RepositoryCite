@@ -85,7 +85,7 @@ export default function CitationDemo() {
             Flask {EXAMPLE_ANSWER.version}, used under {EXAMPLE_ANSWER.license}.{" "}
             <a href={EXAMPLE_ANSWER.licenseLink}>Read the license</a>
           </span>
-          <a className="home-external-link" href={EXAMPLE_ANSWER.codeLink}>
+          <a className="home-external-link home-tap-target" href={EXAMPLE_ANSWER.codeLink}>
             Open these lines on GitHub
             <ExternalLinkIcon />
           </a>

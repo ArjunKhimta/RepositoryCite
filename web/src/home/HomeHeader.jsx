@@ -16,9 +16,15 @@ export default function HomeHeader() {
           <span className="home-logo-bracket">]</span>
         </a>
         <div className="home-nav-sections">
-          <a href="#how">How it works</a>
-          <a href="#results">Results</a>
-          <a href="#start">Get started</a>
+          <a className="home-tap-target" href="#how">
+            How it works
+          </a>
+          <a className="home-tap-target" href="#results">
+            Results
+          </a>
+          <a className="home-tap-target" href="#start">
+            Get started
+          </a>
         </div>
         {session.status === SessionStatus.SIGNED_OUT && (
           <MagneticZone className="home-nav-action">
@@ -39,11 +45,15 @@ export default function HomeHeader() {
 function AccountLinks({ user }) {
   return (
     <div className="home-nav-account">
-      <Link to="/repositories">Repositories</Link>
-      <Link to="/conversations">Conversations</Link>
+      <Link className="home-tap-target" to="/repositories">
+        Repositories
+      </Link>
+      <Link className="home-tap-target" to="/conversations">
+        Conversations
+      </Link>
       <Link to="/account" className="home-account-link">
         <img className="home-avatar" src={user.avatar_url} alt="" width="28" height="28" />
-        <span>{user.login}</span>
+        <span className="home-account-login">{user.login}</span>
       </Link>
     </div>
   );
