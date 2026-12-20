@@ -13,9 +13,9 @@
 
 **Live site: [repositorycite.vercel.app](https://repositorycite.vercel.app)**. It runs on free hosting, so the first visit after a quiet spell shows a starting-up message for about 13 seconds.
 
-![An answer on the live site: three sentences with citation markers on the left, and the cited lines of Flask's sessions.py with real line numbers on the right, with tabs for each cited range and the license line below the answer](docs/images/answer.png)
+![The RepositoryCite homepage: the headline "Ask a Python repository anything. Every answer shows its lines.", an ask box for pallets/flask with three example questions, and a saved answer whose second sentence is selected, lighting up lines 307 to 312 of Flask's sessions.py beside it, with a note that all 3 citations were checked and a link to Flask's license](docs/images/home.png)
 
-The same question in a saved evaluation run, with each citation linked to the lines on GitHub ([`2026-10-06-1054-answers.json`](eval/results/2026-10-06-1054-answers.json)):
+The homepage replays this answer from a saved evaluation run. Here it is with each citation linked to the lines on GitHub ([`2026-10-06-1054-answers.json`](eval/results/2026-10-06-1054-answers.json)):
 
 > **How does Flask sign the session cookie with the secret key?**
 >
@@ -26,6 +26,8 @@ The same question in a saved evaluation run, with each citation linked to the li
 > `pallets/flask` 3.1.3 at commit `22d9247` · BSD-3-Clause · [LICENSE.txt](https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/LICENSE.txt)
 
 On the site, each citation opens the cited lines beside the answer, with their real line numbers and a link to GitHub at the indexed commit.
+
+![An answer on the live site: three sentences with citation markers on the left, and the cited lines of Flask's sessions.py with real line numbers on the right, with tabs for each cited range and the license line below the answer](docs/images/answer.png)
 
 ## Contents
 
@@ -41,6 +43,7 @@ On the site, each citation opens the cited lines beside the answer, with their r
 
 ## What it does
 
+- **See it before signing in.** The homepage replays a saved answer about Flask: choose a sentence and the lines it cites light up. It also walks through each step from cloning to the citation check, with measured timings, and shows the evaluation results.
 - **Sign in with GitHub.** The site asks for your identity only, never access to your repositories.
 - **Add a public Python repository** at a tag, a branch, or a commit. It is accepted only if it has a recognised open-source license and is at most 100 MB, and the repository's code is only ever read, never run.
 - **Ask questions.** Each sentence of an answer cites the lines it rests on. Short snippets show those lines with their real numbers, and every answer links to the repository's LICENSE file at the indexed commit. When the code does not answer the question, the reply says so and cites nothing.
@@ -91,7 +94,7 @@ flowchart LR
 
 | Part | Folder | Built with | Job |
 | --- | --- | --- | --- |
-| Website | [`web/`](web) | React 19, Vite, react-router; Mermaid on the overview page only | Pages for repositories, answers, search, overview, account, privacy |
+| Website | [`web/`](web) | React 19, Vite, react-router; self-hosted fonts; Mermaid on the overview page only | A homepage with an interactive citation demo, and pages for repositories, answers, search, overview, account, privacy |
 | Node API | [`api/`](api) | Node 24, Express 5, `jose`, MongoDB driver | GitHub sign-in, sessions, per-person limits, conversations, repository links |
 | Retrieval service | [`retrieval/`](retrieval) | Python 3.12, Flask, gunicorn, Tree-sitter | Cloning, chunking, embedding, search, answers, indexing jobs |
 | Evaluation | [`eval/`](eval) | Python, pytest | 50 questions, retrieval and answer scoring, a faithfulness judge |
@@ -140,7 +143,7 @@ Every number here comes from a real run, saved in [`eval/results/`](eval/results
 | **Faithfulness** | Sentences whose cited lines support them, judged by Gemini | **113/114 (99%)** | [faithfulness](eval/results/2026-10-06-1101-faithfulness.md) |
 | | The judge checked blind by a second AI model on 38 random sentences | agreed on 36/38 (95%); no person has checked it yet | [check](eval/results/2026-10-06-1107-second-model-check.md) |
 | **Speed, live** | Pressing Ask until the answer is on screen | **2.5 s** median of 5 (Gemini 1.4 s of it) | [deployment](eval/results/2026-10-12-deployment.md) |
-| | Home page, empty cache / repeat visit | 190 ms / 57 ms ready | [deployment](eval/results/2026-10-12-deployment.md) |
+| | Home page, Lighthouse (desktop / mobile) | **100 / 100** performance, 100 accessibility; largest paint 0.3 s / 0.8 s; layout shift 0.009 | [homepage](eval/results/2026-12-20-homepage-lighthouse.md) |
 | | Waking from sleep (free hosting) | page usable after 13 s | [deployment](eval/results/2026-10-12-deployment.md) |
 | **Re-indexing** (Flask, 83 files) | Whole run when nothing changed / 7 files changed / full | **3.5 s** / 7.4 s / 15.2 s | [incremental](eval/results/2026-10-12-incremental-indexing.md) |
 | **Memory** | Retrieval service peak, Linux container, during indexing | 196 MB of Render's 512 MB | [deployment](eval/results/2026-10-12-deployment.md) |
@@ -283,7 +286,7 @@ RAG/
 │   └── Dockerfile
 │
 ├── web/                          # React 19 + Vite site
-│   ├── src/                      #   Pages: repositories, answers, search, overview, account, privacy
+│   ├── src/                      #   Homepage, and pages: repositories, answers, search, overview, account, privacy
 │   ├── tests/
 │   └── vercel.json               #   Vercel config: API routing and security headers
 │
