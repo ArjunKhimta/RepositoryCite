@@ -1,6 +1,7 @@
 import "../home/fonts.js";
 import "../home/home.css";
 import CitationDemo from "../home/CitationDemo.jsx";
+import GetStarted from "../home/GetStarted.jsx";
 import Hero from "../home/Hero.jsx";
 import HomeFooter from "../home/HomeFooter.jsx";
 import HomeHeader from "../home/HomeHeader.jsx";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <CitationDemo />
         <HowItWorks />
         <MeasuredResults />
+        <GetStarted />
       </main>
       <HomeFooter />
     </div>

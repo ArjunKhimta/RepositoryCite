@@ -86,3 +86,20 @@ export const SHORTENED_SENTENCES = Object.freeze([
   "It adds any fallback keys and the current secret key…",
   "The serializer uses a salt, a serializer, and signer keyword arguments…",
 ]);
+
+export const START_STEPS = Object.freeze([
+  {
+    number: "01",
+    text: "Sign in with GitHub. No permissions are requested, only your public profile.",
+  },
+  {
+    number: "02",
+    text: "Add a public Python repository with an open-source license, at a tag, branch, or commit.",
+  },
+  {
+    number: "03",
+    text: "Ask in plain English. Every answer links to the exact lines on GitHub.",
+  },
+]);
+
+export const START_NOTE = "Free · public repositories only";

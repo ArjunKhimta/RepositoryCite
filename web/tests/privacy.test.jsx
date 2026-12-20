@@ -115,6 +115,18 @@ describe("links to the privacy page", () => {
     );
   });
 
+  it("are beside the sign-in button on the home page", async () => {
+    installFakeApi({ "GET /api/me": SIGNED_OUT });
+
+    renderApp("/");
+
+    expect(
+      (await screen.findByRole("link", { name: "what is stored and who receives it" })).getAttribute(
+        "href",
+      ),
+    ).toBe("/privacy");
+  });
+
   it("are linked from the home page's footer", async () => {
     installFakeApi({ "GET /api/me": SIGNED_OUT });
 
