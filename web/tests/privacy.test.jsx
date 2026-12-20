@@ -80,7 +80,7 @@ describe("privacy page", () => {
     );
     expect(
       screen.getByRole("link", { name: "project's GitHub issues page" }).getAttribute("href"),
-    ).toBe("https://github.com/ArjunKhimta/RAG/issues");
+    ).toBe("https://github.com/ArjunKhimta/RepositoryCite/issues");
     expect(screen.getByText(/Issues are public/).textContent).toContain(
       "Do not write personal details",
     );

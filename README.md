@@ -2,7 +2,7 @@
 
 **Ask questions about a Python codebase in plain English. Every sentence of the answer cites the exact file and lines it came from.**
 
-[![CI](https://github.com/ArjunKhimta/RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/ArjunKhimta/RAG/actions/workflows/ci.yml)
+[![CI](https://github.com/ArjunKhimta/RepositoryCite/actions/workflows/ci.yml/badge.svg)](https://github.com/ArjunKhimta/RepositoryCite/actions/workflows/ci.yml)
 [![Live site](https://img.shields.io/badge/live-repositorycite.vercel.app-000?logo=vercel&logoColor=white)](https://repositorycite.vercel.app)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Node 24](https://img.shields.io/badge/Node-24-339933?logo=nodedotjs&logoColor=white)

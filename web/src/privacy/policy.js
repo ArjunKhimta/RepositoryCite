@@ -1,6 +1,6 @@
 export const POLICY_UPDATED = "12 October 2026";
 
-export const PRIVACY_CONTACT_URL = "https://github.com/ArjunKhimta/RAG/issues";
+export const PRIVACY_CONTACT_URL = "https://github.com/ArjunKhimta/RepositoryCite/issues";
 
 export const VERCEL_PRIVACY_URL = "https://vercel.com/legal/privacy-policy";
 
